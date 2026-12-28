@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5638ee">
+<meta name="description" content="Ders Kampı — çalışma planı, soru takibi, odak sayacı ve gelişim araçları.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ders Kampı">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Ders Kampı</title>
+<style>
+:root{--bg:#f4f2ff;--card:#fff;--ink:#211b45;--muted:#77728f;--line:#e8e4fa;--p:#5638ee;--p2:#7864ff;--good:#149b76;--bad:#d94d65;--gold:#ffd447;--shadow:0 12px 32px #33207812}
+:root[data-theme=dark]{--bg:#151329;--card:#211e3d;--ink:#f7f4ff;--muted:#b4aecb;--line:#3a3557;--shadow:0 12px 32px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:500 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom));transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;transition:transform .16s,filter .16s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a99cff;outline-offset:2px}
+.wrap{max-width:850px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 20px}.brand{display:flex;gap:11px;align-items:center;font-weight:900;font-size:20px}.mark{width:40px;height:40px;border-radius:14px;background:var(--p);display:grid;place-items:center;color:var(--gold);font-size:23px}.eyebrow{font-size:11px;color:var(--muted);font-weight:900;letter-spacing:1.2px}.topbtn,.iconbtn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+h1{font-size:28px;letter-spacing:-.8px;margin:0 0 5px}h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);margin:0 0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow);animation:rise .32s both}.hero{background:linear-gradient(135deg,#5638ee,#806bff);color:white;border:0;padding:20px}.hero .muted{color:#e8e2ff}.big{font-size:42px;font-weight:950;letter-spacing:-2px}.progress{height:9px;background:#ffffff40;border-radius:20px;overflow:hidden;margin:11px 0 7px}.progress i{display:block;height:100%;background:var(--gold);border-radius:20px;transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;color:var(--ink);min-height:104px;box-shadow:var(--shadow)}.tile span{font-size:22px}.tile b{display:block;margin:8px 0 3px}.tile small,.muted,small{color:var(--muted)}.primary,.secondary,.danger,.good{border-radius:12px;padding:11px 14px;font-weight:850}.primary{background:var(--p);color:white}.secondary{background:#eeeaff;color:#4b35c9}.danger{background:#ffedf0;color:#bd344d}.good{background:#e4f7f0;color:#087b5b}
+.row{display:flex;align-items:center;gap:8px;margin:9px 0}.row>*{min-width:0}.grow{flex:1}.field{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--bg);color:var(--ink)}label{display:block;font-weight:800;font-size:13px;margin:12px 0 6px}.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:13px}.check{width:28px;height:28px;border-radius:9px;background:#e9e5ff;color:#4b35c9;font-weight:900}.done{text-decoration:line-through;color:var(--muted)}.pill{display:inline-block;border-radius:30px;background:#eeeaff;color:#4b35c9;padding:5px 9px;font-size:11px;font-weight:900}.stat{font-size:25px;font-weight:950}.empty{text-align:center;color:var(--muted);padding:20px 8px}.barlist{display:grid;gap:12px}.barrow{display:grid;grid-template-columns:90px 1fr 45px;gap:8px;align-items:center;font-size:12px}.barline{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.barline i{display:block;height:100%;background:var(--p);border-radius:20px}.chart{display:flex;align-items:end;gap:8px;height:135px}.chart>div{flex:1;text-align:center;font-size:11px}.chart i{display:block;background:var(--p);border-radius:7px 7px 2px 2px;margin:5px 0;min-height:3px;transition:height .3s}.clock{font-size:64px;font-weight:950;letter-spacing:-3px;text-align:center;margin:12px 0}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:7px 7px calc(7px + env(safe-area-inset-bottom))}.tabs button{flex:1;max-width:150px;background:transparent;color:var(--muted);font-size:11px;font-weight:850;border-radius:12px;padding:7px 1px}.tabs button.active{background:#eeeaff;color:#4b35c9}.tabs span{display:block;font-size:19px;margin-bottom:2px}.toast{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;max-width:650px;margin:auto;background:#211b45;color:white;border-radius:13px;padding:13px 16px;display:none;box-shadow:var(--shadow)}.footer{font-size:12px;line-height:1.6;color:var(--muted)}.modalbg{position:fixed;inset:0;z-index:15;background:#09051d99;display:grid;place-items:center;padding:16px}.modal{background:var(--card);border-radius:20px;padding:20px;width:min(100%,440px);max-height:85vh;overflow:auto}.hidden{display:none!important}.tag{font-size:11px;border-radius:8px;padding:4px 7px;background:var(--bg);color:var(--muted)}.flash{font-size:20px;min-height:125px;display:grid;place-items:center;text-align:center;padding:15px;background:var(--bg);border-radius:14px;margin:10px 0}.notice{border-left:4px solid var(--gold);padding:9px 12px;background:var(--bg);border-radius:8px;color:var(--muted);font-size:12px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:24px}.hero{padding:25px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark">▲</div><div>Ders Kampı<div class="eyebrow">PLANLA · ÇALIŞ · GELİŞ</div></div></div><div class="row"><button class="topbtn" id="installBtn" hidden>＋ Yükle</button><button class="topbtn" id="themeBtn" aria-label="Temayı değiştir">☾</button></div></header>
+<main id="app" aria-live="polite"></main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Ana menü">
+<button data-tab="home" class="active"><span>⌂</span>Bugün</button><button data-tab="plan"><span>▦</span>Plan</button><button data-tab="focus"><span>◷</span>Odak</button><button data-tab="progress"><span>▥</span>Gelişim</button><button data-tab="more"><span>☰</span>Diğer</button>
+</nav>
+<div class="toast" id="toast" role="status"></div><div id="modalRoot"></div>
+<script>
+(()=>{'use strict';
+const KEY='derskampi_secure_v3';
+const defaults=()=>({name:'',goal:80,subjects:['Matematik','Türkçe','Fen Bilimleri','İnkılap','İngilizce'],tasks:[],sessions:[],questions:{},exams:[],topics:[],cards:[],mistakes:[],notes:'',theme:'light',reminder:'19:00',reminderOn:false,weeklyGoal:500,achievements:[],sound:false});
+let D=defaults(),page='home',selectedDate=dayKey(),timer={duration:1500,left:1500,end:0,running:false},flashIndex=0,flashBack=false,deferredInstall=null;
+try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(v&&typeof v==='object')D={...defaults(),...v}}}catch(e){}
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const uid=()=>window.crypto?.randomUUID?.()||('id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){toast('Kayıt alanı dolu. Yedek indirip yer aç.');return false}};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+function qTotal(date=dayKey()){return Object.values(D.questions[date]||{}).reduce((n,x)=>n+(+x.right||0)+(+x.wrong||0),0)}
+function allQuestions(){return Object.keys(D.questions).reduce((n,k)=>n+qTotal(k),0)}
+function streak(){let n=0,d=new Date();if(!qTotal(dayKey(d)))d.setDate(d.getDate()-1);while(qTotal(dayKey(d))>0&&n<500){n++;d.setDate(d.getDate()-1)}return n}
+function options(){return D.subjects.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+function card(title,body){return `<section class="card"><h2>${title}</h2>${body}</section>`}
+function button(action,text,cls='secondary'){return `<button class="${cls}" data-action="${action}">${text}</button>`}
+function render(){
+ $('#tabs').querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===page));
+ const views={home,plan,focus,progress,more,questions,exams,topics,notes,settings,flashcards,mistakes,calendar,quiz,achievements,help};
+ $('#app').innerHTML=(views[page]||home)();
+}
+function home(){
+ const n=qTotal(),pct=Math.min(100,Math.round(n/Math.max(1,D.goal)*100)),tasks=D.tasks.filter(t=>t.date===dayKey()),pending=tasks.filter(t=>!t.done).length;
+ const minutes=D.sessions.filter(s=>s.date===dayKey()).reduce((a,s)=>a+s.minutes,0);
+ return `<div class="eyebrow">GÜNLÜK ÖZET</div><h1>Merhaba${D.name?' '+esc(D.name):''} 👋</h1><p class="sub">Bugün kendin için küçük bir adım at.</p>
+ <section class="card hero"><div class="eyebrow" style="color:#e9e3ff">BUGÜN ÇÖZÜLEN SORU</div><div class="big">${n}<span style="font-size:18px;letter-spacing:0"> / ${D.goal}</span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="muted">${pct>=100?'Günlük hedef tamamlandı! 🎉':`${D.goal-n} soru kaldı.`}</div></section>
+ <div class="grid">
+ <button class="tile" data-tab="questions"><span>✏️</span><b>Soru takibi</b><small>Doğru / yanlış kaydı</small></button>
+ <button class="tile" data-tab="focus"><span>⏱️</span><b>Odak sayacı</b><small>Pomodoro oturumları</small></button>
+ <button class="tile" data-tab="calendar"><span>🗓️</span><b>Takvim</b><small>Günlük çalışma geçmişi</small></button>
+ </div>
+ ${card('Bugünün özeti',`<div class="grid"><div><div class="stat">${pending}</div><small>Bekleyen görev</small></div><div><div class="stat">${minutes} dk</div><small>Odak süresi</small></div><div><div class="stat">${streak()} 🔥</div><small>Günlük seri</small></div></div>`)}
+ ${card('Bugünün görevleri',`<div class="row"><span class="grow muted">${tasks.length?`${tasks.length} görev`:'Henüz görev yok'}</span>${button('go-add-task','+ Görev','primary')}</div>${tasks.length?tasks.map(t=>`<div class="item"><button class="check" data-action="task-toggle:${t.id}">${t.done?'✓':'○'}</button><span class="grow ${t.done?'done':''}">${esc(t.title)}<div class="tiny muted">${esc(t.subject)} · ${esc(t.priority)}</div></span></div>`).join(''):'<div class="empty">Planına ilk görevini ekle.</div>'}`)}
+ ${card('Hızlı erişim',`<div class="row">${button('tab:flashcards','🧠 Kartlar')}${button('tab:mistakes','📕 Yanlış defteri')}${button('tab:quiz','⚡ Mini test')}</div>`)}
+ <p class="footer">Kayıtların bu cihazda saklanır. Ayarlar bölümünden düzenli yedek alabilirsin.</p>`;
+}
+function plan(){
+ const tasks=D.tasks.filter(t=>t.date===selectedDate).sort((a,b)=>({Yüksek:0,Orta:1,Düşük:2}[a.priority]-({Yüksek:0,Orta:1,Düşük:2}[b.priority])));
+ return `<div class="eyebrow">DÜZENİNİ KUR</div><h1>Çalışma planı</h1><p class="sub">Görevlerini tarihe ve önceliğe göre yönet.</p>
+ ${card('Yeni görev',`<label>Görev adı</label><input class="field" id="taskTitle" maxlength="100" placeholder="Örn. Üslü sayılar tekrar"><div class="grid"><div><label>Tarih</label><input class="field" id="taskDate" type="date" value="${selectedDate}"></div><div><label>Ders</label><select class="field" id="taskSubject">${options()}</select></div><div><label>Öncelik</label><select class="field" id="taskPriority"><option>Orta</option><option>Yüksek</option><option>Düşük</option></select></div></div><div class="row">${button('task-add','Görev ekle','primary')}</div>`)}
+ <div class="row"><label class="grow">Görev tarihini görüntüle</label><input class="field" style="max-width:180px" id="viewDate" type="date" value="${selectedDate}"></div>
+ ${card(`Görevler · ${selectedDate}`,tasks.length?`<div class="list">${tasks.map(t=>`<div class="item"><button class="check" data-action="task-toggle:${t.id}">${t.done?'✓':'○'}</button><span class="grow ${t.done?'done':''}"><b>${esc(t.title)}</b><div class="tiny muted">${esc(t.subject)} · ${esc(t.priority)}</div></span>${button('task-delete:'+t.id,'Sil','danger')}</div>`).join('')}</div>`:'<div class="empty">Bu tarihte görev yok.</div>')}
+ ${card('Plan özeti',`<div class="stat">${D.tasks.filter(t=>t.done).length} / ${D.tasks.length}</div><small>Tamamlanan toplam görev</small>`)}`;
+}
+function focus(){
+ const mm=String(Math.floor(timer.left/60)).padStart(2,'0'),ss=String(timer.left%60).padStart(2,'0');
+ return `<div class="eyebrow">DİKKATİNİ TOPLA</div><h1>Odak zamanı</h1><p class="sub">Kendine uygun bir çalışma aralığı seç.</p>
+ ${card('Pomodoro',`<div style="text-align:center"><span class="pill">${timer.duration<=300?'MOLA':'ODAK'}</span><div class="clock" id="clock">${mm}:${ss}</div><div class="muted">Tek bir göreve odaklan, sonra kısa mola ver.</div><div class="row" style="justify-content:center;flex-wrap:wrap;margin-top:18px">${[15,25,45,50].map(m=>button('timer-set:'+m,m+' dk')).join('')}${button('timer-set:5','5 dk mola')}</div><div class="row" style="justify-content:center">${button('timer-toggle',timer.running?'Duraklat':'Başlat','primary')}${button('timer-reset','Sıfırla')}</div></div>`)}
+ ${card('Bugünkü odak',`<div class="stat">${D.sessions.filter(s=>s.date===dayKey()).reduce((a,s)=>a+s.minutes,0)} dk</div><small>Tamamlanan oturum</small>`)}
+ <div class="notice">Sayaç, sayfa açıkken ve cihaz tarafından durdurulmadığı sürece çalışır. Tarayıcı kapalıyken kesin zamanlama veya alarm garantisi vermez.</div>`;
+}
+function progress(){
+ const last=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return {label:['P','S','Ç','P','C','C','P'][i],n:qTotal(dayKey(d))}});
+ const max=Math.max(1,...last.map(x=>x.n));
+ const subjects=D.subjects.map(s=>{let r=0,w=0;Object.values(D.questions).forEach(day=>{r+=day[s]?.right||0;w+=day[s]?.wrong||0});const n=r+w;return `<div class="barrow"><b>${esc(s)}</b><div class="barline"><i style="width:${n?Math.round(r/n*100):0}%"></i></div><span>${n?Math.round(r/n*100)+'%':'—'}</span></div>`}).join('');
+ const mins=D.sessions.reduce((a,s)=>a+s.minutes,0),week=last.reduce((a,x)=>a+x.n,0);
+ return `<div class="eyebrow">İLERLEMEN</div><h1>Gelişim raporu</h1><p class="sub">Çalışma verilerini düzenli takip et.</p>
+ ${card('Son 7 gün',`<div class="chart">${last.map(x=>`<div><b>${x.n}</b><i style="height:${Math.max(4,x.n/max*88)}px"></i><small>${x.label}</small></div>`).join('')}</div><div class="row"><span class="grow muted">Haftalık soru hedefi</span><b>${week} / ${D.weeklyGoal}</b></div><div class="progress" style="background:var(--line)"><i style="width:${Math.min(100,week/D.weeklyGoal*100)}%;background:var(--p)"></i></div>`)}
+ ${card('Derslere göre doğruluk',`<div class="barlist">${subjects}</div>`)}
+ ${card('Genel istatistik',`<div class="grid"><div><div class="stat">${allQuestions()}</div><small>Toplam soru</small></div><div><div class="stat">${mins}</div><small>Odak dakikası</small></div><div><div class="stat">${streak()}</div><small>Günlük seri</small></div><div><div class="stat">${D.exams.length}</div><small>Deneme</small></div></div>`)}
+ ${card('Başarı ipucu',`<p class="muted">En iyi gelişim için yalnızca toplam soru sayısına değil, ders bazında doğruluk oranına ve yanlışlarının tekrarına da bak.</p>`)}`;
+}
+function questions(){
+ const day=D.questions[dayKey()]||{};
+ return `<div class="eyebrow">SORU TAKİBİ</div><h1>Soru sayacı</h1><p class="sub">Bugünkü doğru ve yanlışlarını ders bazında kaydet.</p>
+ ${D.subjects.map((s,i)=>{const x=day[s]||{right:0,wrong:0};return `<section class="card"><div class="row"><h2 class="grow">${esc(s)}</h2><span class="pill">${x.right+x.wrong} soru</span></div><div class="row"><span class="grow">✅ Doğru <b>${x.right}</b></span>${button('q:'+i+':right:1','+1','good')}${button('q:'+i+':right:10','+10','good')}</div><div class="row"><span class="grow">❌ Yanlış <b>${x.wrong}</b></span>${button('q:'+i+':wrong:1','+1','danger')}</div></section>`}).join('')}
+ ${card('Günlük hedef',`<div class="stat">${qTotal()} / ${D.goal}</div><small>Hedefi Ayarlar bölümünden değiştirebilirsin.</small>`)}`;
+}
+function exams(){
+ return `<div class="eyebrow">DENEME ANALİZİ</div><h1>Denemelerim</h1><p class="sub">Netlerini kaydet ve zaman içindeki değişimi gör.</p>
+ ${card('Deneme ekle',`<label>Deneme adı</label><input class="field" id="examName" maxlength="70" placeholder="Örn. Genel deneme 1"><div class="grid"><div><label>Doğru</label><input class="field" id="examRight" type="number" min="0" max="500" value="0"></div><div><label>Yanlış</label><input class="field" id="examWrong" type="number" min="0" max="500" value="0"></div><div><label>Yanlış kuralı</label><select class="field" id="examRule"><option value="4">4 yanlış = 1 doğru</option><option value="3">3 yanlış = 1 doğru</option><option value="0">Yanlış götürmez</option></select></div><div><label>Tarih</label><input class="field" id="examDate" type="date" value="${dayKey()}"></div></div><div class="row">${button('exam-add','Denemeyi kaydet','primary')}</div>`)}
+ ${card('Deneme geçmişi',D.exams.length?D.exams.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="item"><span class="grow"><b>${esc(e.name)}</b><div class="tiny muted">${e.date} · ${e.right}D / ${e.wrong}Y</div></span><b>${Number(e.net).toFixed(2)} net</b>${button('exam-delete:'+e.id,'Sil','danger')}</div>`).join(''):'<div class="empty">Henüz deneme eklenmedi.</div>')}`;
+}
+function topics(){
+ return `<div class="eyebrow">KONU TAKİBİ</div><h1>Konularım</h1><p class="sub">Konularını ekle, tamamlanma durumunu izle.</p>
+ ${card('Yeni konu',`<label>Ders</label><select class="field" id="topicSubject">${options()}</select><label>Konu adı</label><input class="field" id="topicName" maxlength="90" placeholder="Örn. Cümlede anlam"><div class="row">${button('topic-add','Konu ekle','primary')}</div>`)}
+ ${card('Konu listesi',D.topics.length?D.topics.map(t=>`<div class="item"><button class="check" data-action="topic-toggle:${t.id}">${t.done?'✓':'○'}</button><span class="grow ${t.done?'done':''}"><b>${esc(t.name)}</b><div class="tiny muted">${esc(t.subject)}</div></span>${button('topic-delete:'+t.id,'Sil','danger')}</div>`).join(''):'<div class="empty">Takip etmek istediğin konuları ekle.</div>')}`;
+}
+function flashcards(){
+ const c=D.cards;
+ return `<div class="eyebrow">AKTİF HATIRLAMA</div><h1>Çalışma kartları</h1><p class="sub">Soru-cevap kartlarıyla bilgini tekrar et.</p>
+ ${card('Kart oluştur',`<label>Soru / ön yüz</label><input class="field" id="fcQ" maxlength="250" placeholder="Örn. Fotosentez nedir?"><label>Cevap / arka yüz</label><textarea class="field" id="fcA" maxlength="700" rows="3" placeholder="Cevabını yaz..."></textarea><div class="row">${button('flash-add','Kartı kaydet','primary')}</div>`)}
+ ${card('Tekrar alanı',c.length?`<div class="pill">${flashIndex%c.length+1} / ${c.length}</div><div class="flash">${esc(flashBack?c[flashIndex%c.length].a:c[flashIndex%c.length].q)}</div><div class="row">${button('flash-flip',flashBack?'Soruyu göster':'Cevabı göster','primary')}${button('flash-next','Sonraki kart')}</div><div class="row"><span class="grow muted">Kart sayısı: ${c.length}</span>${button('flash-delete:'+c[flashIndex%c.length].id,'Bu kartı sil','danger')}</div>`:'<div class="empty">İlk kartını oluştur.</div>')}`;
+}
+function mistakes(){
+ return `<div class="eyebrow">HATALARDAN ÖĞREN</div><h1>Yanlış defteri</h1><p class="sub">Tekrar çözmek istediğin soruları ve notları kaydet.</p>
+ ${card('Yeni kayıt',`<label>Ders</label><select class="field" id="mistakeSubject">${options()}</select><label>Soru / konu</label><input class="field" id="mistakeTitle" maxlength="150" placeholder="Hangi soruda zorlandın?"><label>Doğru çözüm notu</label><textarea class="field" id="mistakeNote" rows="3" maxlength="1000" placeholder="Neyi karıştırdın, nasıl çözülecek?"></textarea><div class="row">${button('mistake-add','Yanlış kaydet','primary')}</div>`)}
+ ${card('Tekrar listesi',D.mistakes.length?D.mistakes.map(m=>`<div class="item"><button class="check" data-action="mistake-done:${m.id}">${m.done?'✓':'○'}</button><span class="grow"><b class="${m.done?'done':''}">${esc(m.title)}</b><div class="tiny muted">${esc(m.subject)} · ${esc(m.note)}</div></span>${button('mistake-delete:'+m.id,'Sil','danger')}</div>`).join(''):'<div class="empty">Henüz yanlış kaydı yok.</div>')}`;
+}
+function calendar(){
+ const d=new Date(selectedDate+'T12:00:00');
+ return `<div class="eyebrow">ÇALIŞMA GEÇMİŞİ</div><h1>Takvim</h1><p class="sub">Bir tarih seçerek o günün çalışmalarını incele.</p>
+ <section class="card"><label>Tarih seç</label><input class="field" type="date" id="calendarDate" value="${selectedDate}"></section>
+ ${card(selectedDate,`<div class="grid"><div><div class="stat">${qTotal(selectedDate)}</div><small>Çözülen soru</small></div><div><div class="stat">${D.sessions.filter(s=>s.date===selectedDate).reduce((a,s)=>a+s.minutes,0)} dk</div><small>Odak süresi</small></div><div><div class="stat">${D.tasks.filter(t=>t.date===selectedDate&&t.done).length}</div><small>Tamamlanan görev</small></div></div>`)}
+ ${card('Ders dağılımı',Object.entries(D.questions[selectedDate]||{}).map(([s,x])=>`<div class="item"><span class="grow">${esc(s)}</span><b>${x.right+x.wrong}</b><small>${x.right}D / ${x.wrong}Y</small></div>`).join('')||'<div class="empty">Bu tarihte soru kaydı yok.</div>')}`;
+}
+function quiz(){
+ const prompts=[['Türkiye’nin başkenti neresidir?','Ankara'],['Bir haftada kaç gün vardır?','7'],['Suyun kimyasal formülü nedir?','H₂O'],['Dünya’nın doğal uydusu nedir?','Ay'],['Bir üçgenin iç açıları toplamı kaç derecedir?','180°']];
+ const p=prompts[quizState.index%prompts.length];
+ return `<div class="eyebrow">KENDİNİ DENE</div><h1>Mini bilgi testi</h1><p class="sub">Kısa genel tekrar soruları.</p>${card('Soru',`<div class="flash">${p[0]}</div><label>Cevabın</label><input class="field" id="quizAnswer" placeholder="Cevabını yaz"><div class="row">${button('quiz-check','Kontrol et','primary')}${button('quiz-next','Sonraki')}</div><p id="quizResult" class="muted"></p>`)}<p class="footer">Bu bölüm örnek genel kültür soruları içerir; okul müfredatının veya öğretmen değerlendirmesinin yerine geçmez.</p>`;
+}
+let quizState={index:0};
+function achievements(){
+ const q=allQuestions(),s=streak(),mins=D.sessions.reduce((a,x)=>a+x.minutes,0);
+ const a=[['🌱 İlk adım',q>=1,'En az 1 soru kaydet'],['💯 Yüzlük',q>=100,'100 soru çöz'],['🚀 Bin soru',q>=1000,'1000 soru çöz'],['🔥 3 günlük seri',s>=3,'3 gün üst üste çalış'],['⚡ 7 günlük seri',s>=7,'7 gün üst üste çalış'],['⏱️ Odak ustası',mins>=300,'300 dakika odaklan'],['📝 Deneme takipçisi',D.exams.length>=5,'5 deneme kaydet'],['🧠 Kart koleksiyoncusu',D.cards.length>=10,'10 çalışma kartı oluştur']];
+ return `<div class="eyebrow">MOTİVASYON</div><h1>Rozetler</h1><p class="sub">Düzenli çalıştıkça rozetlerin açılır.</p>${a.map(x=>`<div class="card" style="opacity:${x[1]?1:.5}"><b>${x[0]} ${x[1]?'✅':'🔒'}</b><div class="tiny muted">${x[2]}</div></div>`).join('')}`;
+}
+function notes(){return `<div class="eyebrow">KİŞİSEL ALANIN</div><h1>Notlarım</h1><p class="sub">Formüllerini ve hatırlatmalarını sakla.</p>${card('Çalışma notları',`<textarea class="field" id="notesText" rows="12" maxlength="12000" placeholder="Notlarını buraya yaz...">${esc(D.notes)}</textarea><div class="row">${button('notes-save','Notları kaydet','primary')}</div>`)}`}
+function more(){
+ return `<div class="eyebrow">ARAÇLAR</div><h1>Diğer özellikler</h1><p class="sub">Çalışmanı destekleyen ek araçlar.</p><div class="grid">
+ ${[['exams','📝','Denemeler','Net hesaplama'],['topics','📚','Konular','Konu listesi'],['flashcards','🧠','Kartlar','Aktif hatırlama'],['mistakes','📕','Yanlış defteri','Hata analizi'],['calendar','🗓️','Takvim','Günlük geçmiş'],['quiz','⚡','Mini test','Genel tekrar'],['achievements','🏆','Rozetler','Motivasyon'],['notes','🗒️','Notlar','Kişisel alan'],['settings','⚙️','Ayarlar','Hedef ve yedek'],['help','❔','Yardım','Kullanım bilgisi']].map(x=>`<button class="tile" data-tab="${x[0]}"><span>${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`;
+}
+function settings(){
+ return `<div class="eyebrow">KİŞİSELLEŞTİR</div><h1>Ayarlar</h1><p class="sub">Hedeflerini, hatırlatmalarını ve verilerini yönet.</p>
+ ${card('Profil ve hedef',`<label>Adın (isteğe bağlı)</label><input class="field" id="setName" maxlength="35" value="${esc(D.name)}"><div class="grid"><div><label>Günlük soru hedefi</label><input class="field" id="setGoal" type="number" min="1" max="5000" value="${D.goal}"></div><div><label>Haftalık soru hedefi</label><input class="field" id="setWeek" type="number" min="1" max="50000" value="${D.weeklyGoal}"></div></div><div class="row">${button('settings-save','Kaydet','primary')}</div>`)}
+ ${card('Dersleri düzenle',`<label>Ders adları (virgülle ayır)</label><textarea class="field" id="setSubjects" rows="3">${esc(D.subjects.join(', '))}</textarea><div class="row">${button('subjects-save','Dersleri güncelle','primary')}</div>`)}
+ ${card('Günlük hatırlatma',`<label>Hatırlatma saati</label><input class="field" id="reminderTime" type="time" value="${D.reminder}"><div class="row"><label class="grow" style="margin:0">Hatırlatmayı etkinleştir</label><input id="reminderOn" type="checkbox" ${D.reminderOn?'checked':''} style="width:22px;height:22px"></div><div class="row">${button('reminder-enable','Bildirim izni ve hatırlatmayı aç','primary')}</div><p class="footer">Web bildirimleri tarayıcı desteğine ve izinlere bağlıdır. Sayfa kapalıyken günlük alarm garantisi yoktur; gerçek arka plan bildirimi için sunucu tabanlı push gerekir.</p>`)}
+ ${card('Tema ve erişilebilirlik',`${button('theme-toggle','Açık / koyu temayı değiştir')}<p class="footer">Animasyonlar cihazının “hareketi azalt” ayarına saygı duyar. Klavye ile gezinti ve görünür odak çerçeveleri desteklenir.</p>`)}
+ ${card('Veri yedeği',`<p class="footer">Kayıtlar bu cihazın tarayıcısında saklanır. Düzenli yedek almanı öneririz.</p><div class="row">${button('export','JSON yedeği indir','primary')}<button class="secondary" id="importLabel">Yedek içe aktar</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="row">${button('csv-export','Soru kayıtlarını CSV indir')}</div>`)}
+ ${card('Verileri sıfırla',`<p class="footer">Bu işlem bu cihazdaki Ders Kampı verilerini siler ve geri alınamaz.</p>${button('reset','Tüm verileri sil','danger')}`)}`;
+}
+function help(){return `<div class="eyebrow">YARDIM</div><h1>Ders Kampı nasıl çalışır?</h1>${card('Çalışan 20+ özellik',`<ol><li>Günlük soru sayacı</li><li>Ders bazında doğru/yanlış</li><li>Günlük ve haftalık hedefler</li><li>Görev planlama ve öncelik</li><li>Tarihe göre görev görüntüleme</li><li>Pomodoro ve mola sayacı</li><li>Odak oturumu geçmişi</li><li>Haftalık soru grafiği</li><li>Ders bazlı doğruluk oranı</li><li>Çalışma serisi takibi</li><li>Deneme net hesaplama</li><li>Deneme geçmişi</li><li>Konu takip listesi</li><li>Çalışma kartları</li><li>Yanlış defteri</li><li>Takvim ve gün geçmişi</li><li>Mini genel tekrar testi</li><li>Rozetler ve başarı hedefleri</li><li>Kişisel not defteri</li><li>JSON yedekleme / geri yükleme</li><li>CSV soru dışa aktarma</li><li>Koyu tema</li><li>Uygulama kurulumu (PWA)</li><li>Çevrimdışı açılış önbelleği</li><li>Günlük bildirim hatırlatması</li></ol>`)}
+ ${card('Gizlilik ve güvenlik',`<p>Bu sürüm hesap açmaz ve kişisel kayıtları bir sunucuya göndermez. Veriler cihazındaki tarayıcı depolamasında tutulur. Cihazı veya tarayıcı verilerini temizlersen kayıtlar kaybolabilir; JSON yedeği al.</p><p>Yedek içe aktarılırken temel veri yapısı doğrulanır. Bu uygulama parola veya hassas kimlik bilgisi istemez.</p>`)}
+ ${card('Önemli sınırlar',`<p>Çevrimdışı çalışma için siteyi ilk kez internet bağlantısıyla açıp önbelleğin yüklenmesini bekle. PWA kurulumu ve bildirim izinleri HTTPS üzerinden sunulan bir alan adı gerektirir (localhost geliştirme istisnası). iPhone ana ekran widget’ı web sitesi tarafından gerçek WidgetKit biçiminde oluşturulamaz; ana ekrana ekleme PWA kısayolu sağlar.</p>`)}`;
+}
+function modal(title,body){$('#modalRoot').innerHTML=`<div class="modalbg" id="modalBg"><div class="modal"><h2>${title}</h2>${body}</div></div>`}
+function closeModal(){$('#modalRoot').innerHTML=''}
+function go(p){page=p;render();window.scrollTo({top:0,behavior:'smooth'})}
+function validBackup(x){return x&&typeof x==='object'&&Array.isArray(x.subjects)&&Array.isArray(x.tasks)&&x.questions&&typeof x.questions==='object'&&Array.isArray(x.exams)&&Array.isArray(x.topics)}
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-tab]');if(tab){go(tab.dataset.tab);return}
+ const b=e.target.closest('[data-action]');if(!b)return;
+ const parts=b.dataset.action.split(':'),a=parts[0],x=parts[1],y=parts[2],z=parts[3];
+ if(a==='go-add-task'){go('plan');return}
+ if(a==='task-add'){const title=$('#taskTitle')?.value.trim();if(!title)return toast('Görev adını yaz.');D.tasks.push({id:uid(),title,date:$('#taskDate').value||dayKey(),subject:$('#taskSubject').value,priority:$('#taskPriority').value,done:false});save();toast('Görev eklendi.');render();return}
+ if(a==='task-toggle'){const t=D.tasks.find(t=>t.id===x);if(t)t.done=!t.done;save();render();return}
+ if(a==='task-delete'){D.tasks=D.tasks.filter(t=>t.id!==x);save();render();return}
+ if(a==='q'){const s=D.subjects[+x];D.questions[dayKey()]??={};D.questions[dayKey()][s]??={right:0,wrong:0};D.questions[dayKey()][s][y]=Math.max(0,(+D.questions[dayKey()][s][y]||0)+(+z));save();render();return}
+ if(a==='timer-set'){timer.duration=timer.left=(+x)*60;timer.running=false;timer.end=0;render();return}
+ if(a==='timer-toggle'){if(timer.running){timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));timer.running=false;timer.end=0}else{timer.running=true;timer.end=Date.now()+timer.left*1000}render();return}
+ if(a==='timer-reset'){timer.running=false;timer.end=0;timer.left=timer.duration;render();return}
+ if(a==='exam-add'){const name=$('#examName').value.trim(),r=+$('#examRight').value,w=+$('#examWrong').value,rule=+$('#examRule').value,date=$('#examDate').value||dayKey();if(!name)return toast('Deneme adını yaz.');if(!Number.isFinite(r)||!Number.isFinite(w)||r<0||w<0||r>500||w>500)return toast('Doğru ve yanlış sayılarını kontrol et.');D.exams.push({id:uid(),name,right:r,wrong:w,net:r-(rule?w/rule:0),date});save();render();toast('Deneme kaydedildi.');return}
+ if(a==='exam-delete'){D.exams=D.exams.filter(t=>t.id!==x);save();render();return}
+ if(a==='topic-add'){const name=$('#topicName').value.trim();if(!name)return toast('Konu adını yaz.');D.topics.push({id:uid(),name,subject:$('#topicSubject').value,done:false});save();render();return}
+ if(a==='topic-toggle'){const t=D.topics.find(t=>t.id===x);if(t)t.done=!t.done;save();render();return}
+ if(a==='topic-delete'){D.topics=D.topics.filter(t=>t.id!==x);save();render();return}
+ if(a==='flash-add'){const q=$('#fcQ').value.trim(),ans=$('#fcA').value.trim();if(!q||!ans)return toast('Soru ve cevabı doldur.');D.cards.push({id:uid(),q,a:ans});flashIndex=D.cards.length-1;flashBack=false;save();render();toast('Kart eklendi.');return}
+ if(a==='flash-flip'){flashBack=!flashBack;render();return}
+ if(a==='flash-next'){flashIndex=(flashIndex+1)%Math.max(1,D.cards.length);flashBack=false;render();return}
+ if(a==='flash-delete'){D.cards=D.cards.filter(t=>t.id!==x);flashIndex=0;flashBack=false;save();render();return}
+ if(a==='mistake-add'){const title=$('#mistakeTitle').value.trim(),note=$('#mistakeNote').value.trim();if(!title)return toast('Soru veya konu adını yaz.');D.mistakes.push({id:uid(),subject:$('#mistakeSubject').value,title,note,done:false});save();render();return}
+ if(a==='mistake-done'){const t=D.mistakes.find(t=>t.id===x);if(t)t.done=!t.done;save();render();return}
+ if(a==='mistake-delete'){D.mistakes=D.mistakes.filter(t=>t.id!==x);save();render();return}
+ if(a==='notes-save'){D.notes=$('#notesText').value;save();toast('Notların kaydedildi.');return}
+ if(a==='settings-save'){D.name=$('#setName').value.trim();D.goal=Math.min(5000,Math.max(1,+$('#setGoal').value||80));D.weeklyGoal=Math.min(50000,Math.max(1,+$('#setWeek').value||500));save();render();toast('Ayarlar kaydedildi.');return}
+ if(a==='subjects-save'){const list=$('#setSubjects').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,15);if(!list.length)return toast('En az bir ders gerekli.');D.subjects=[...new Set(list)];save();render();toast('Dersler güncellendi.');return}
+ if(a==='reminder-enable'){D.reminder=$('#reminderTime').value||'19:00';D.reminderOn=$('#reminderOn').checked;if(!('Notification'in window))return toast('Bu tarayıcı bildirim desteklemiyor.');Notification.requestPermission().then(p=>{if(p==='granted'&&D.reminderOn){toast('Bildirim izni verildi. Sayfa açıkken hatırlatma yapılır.')}else if(p!=='granted'){D.reminderOn=false;save();toast('Bildirim izni verilmedi.');}save();render()});return}
+ if(a==='theme-toggle'){D.theme=D.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=D.theme;save();render();return}
+ if(a==='export'){const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='ders-kampi-yedek.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Yedek indirildi.');return}
+ if(a==='csv-export'){const rows=[['Tarih','Ders','Doğru','Yanlış']];Object.entries(D.questions).forEach(([date,subjects])=>Object.entries(subjects).forEach(([s,v])=>rows.push([date,s,v.right||0,v.wrong||0])));const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download(csv,'ders-kampi-sorular.csv','text/csv;charset=utf-8');toast('CSV indirildi.');return}
+ if(a==='reset'){modal('Tüm veriler silinsin mi?',`<p class="muted">Bu işlem geri alınamaz. Önce yedek almanı öneririz.</p><div class="row">${button('reset-cancel','Vazgeç')}${button('reset-confirm','Evet, sil','danger')}</div>`);return}
+ if(a==='reset-cancel'){closeModal();return}
+ if(a==='reset-confirm'){D=defaults();save();closeModal();go('home');toast('Cihazdaki kayıtlar sıfırlandı.');return}
+ if(a==='quiz-check'){const val=$('#quizAnswer').value.trim().toLocaleLowerCase('tr');const answer=[['ankara'],['7','yedi'],['h2o','h₂o'],['ay'],['180','180°','180 derece']][quizState.index%5];$('#quizResult').textContent=answer.includes(val)?'Doğru cevap! 🎉':'Tekrar düşün. Doğru cevap: '+[['Ankara'],['7'],['H₂O'],['Ay'],['180°']][quizState.index%5][0];return}
+ if(a==='quiz-next'){quizState.index++;render();return}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='viewDate'){selectedDate=e.target.value||dayKey();render()}
+ if(e.target.id==='calendarDate'){selectedDate=e.target.value||dayKey();render()}
+ if(e.target.id==='importFile'&&e.target.files[0]){const f=e.target.files[0];if(f.size>5_000_000)return toast('Yedek dosyası 5 MB sınırını aşıyor.');const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!validBackup(x))throw Error('bad');D={...defaults(),...x};save();render();toast('Yedek yüklendi.')}catch(_){toast('Dosya geçerli Ders Kampı yedeği değil.')}};reader.readAsText(f)}
+});
+function download(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('#importLabel').addEventListener('click',()=>$('#importFile').click());
+$('#themeBtn').addEventListener('click',()=>{D.theme=D.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=D.theme;save()});
+document.documentElement.dataset.theme=D.theme;
+let reminderLast='';
+setInterval(()=>{
+ if(timer.running){timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));const c=$('#clock');if(c)c.textContent=String(Math.floor(timer.left/60)).padStart(2,'0')+':'+String(timer.left%60).padStart(2,'0');if(timer.left===0){timer.running=false;timer.end=0;if(timer.duration>300){D.sessions.push({date:dayKey(),minutes:Math.round(timer.duration/60)});save()}toast('Oturum tamamlandı! Kısa mola zamanı.');if(page==='focus')render()}}
+ if(D.reminderOn&&Notification.permission==='granted'){const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),stamp=dayKey()+' '+hm;if(hm===D.reminder&&reminderLast!==stamp){reminderLast=stamp;try{new Notification('Ders Kampı',{body:'Bugünkü çalışma hedefin için kısa bir adım at!'});toast('Günlük çalışma hatırlatman geldi.')}catch(e){}}}
+},1000);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installBtn').hidden=false});
+$('#installBtn').addEventListener('click',async()=>{if(!deferredInstall){toast('iPhone’da Paylaş → Ana Ekrana Ekle adımını kullan.');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#installBtn').hidden=true});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(!localStorage.getItem(KEY)){modal('Ders Kampı’na hoş geldin!',`<p class="muted">Kişisel hedefini belirleyerek başla. Adını yazmak zorunlu değil.</p><label>Adın (isteğe bağlı)</label><input class="field" id="welcomeName" maxlength="35"><label>Günlük soru hedefi</label><input class="field" id="welcomeGoal" type="number" min="1" max="5000" value="80"><div class="row">${button('welcome-start','Başlayalım','primary')}</div>`);$('#modalRoot').addEventListener('click',e=>{if(e.target.closest('[data-action="welcome-start"]')){D.name=$('#welcomeName').value.trim();D.goal=Math.min(5000,Math.max(1,+$('#welcomeGoal').value||80));save();closeModal();render()}})}
+$('#modalRoot').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal()});
+render();
+})();
+</script>
+</body></html>
